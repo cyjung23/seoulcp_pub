@@ -1,9 +1,38 @@
 ]633;E;head -9 /tmp/s2-06-changelog.backup3.md;159001f6-678c-4c66-ab1f-0fd0424de468]633;C]633;E;head -n 9 /tmp/s2-06-changelog.backup2.md;9a330de6-4ee7-402a-bc98-44f36734681d]633;C]633;E;head -n 9 /tmp/s2-06-changelog.backup.md;05fb77dd-4a17-435c-a8d3-ba1b6222969b]633;C# S2-06: 버전별 변경 사항 (활성)
 
-**최종 갱신:** 2026-11-13
+**최종 갱신:** 2026-12-11
 **범위:** v2.18 (2026-04-19) ~ 현재
 **아카이브:** [v2.0 ~ v2.17 보기](./s2-06-changelog-archive-v2.0-v2.17.md)
 **전체 인덱스:** [버전 인덱스 보기](./s2-06-changelog-index.md)
+
+---
+
+## v2.38 (2026-12-11) — DATA-015 참의원 바이오본드주사 신규 시술 등록
+
+### DATA-015 (참의원 clinic 6, 신규 독점 시술) ✅
+- 요청: 병원 측 직접 요청. 참의원 홈페이지(cclinic.kr/bio-bond-injection/) 신규 시술 반영. DATA-006(결절제거주사) 이후 2번째 참의원 독점 시술 등록.
+- 시술 개요: 과증식된 섬유화 조직을 분해하는 비수술·비스테로이드 주사 시술. 얼굴·이중턱·이마·눈꺼풀 섬유화, 지방흡입·수술·시술 후 남은 섬유화 조직 개선. 5~10분, 마취·회복기간 불필요, 6~7일 간격 반복 시술.
+- DB 반영:
+  - standard_treatments INSERT 1건 — id 4dae0c2d-a54f-4804-9901-47edb8ba5253, 카테고리 부작용·교정, category_order 9, sort_order 12 (결절제거주사 11 다음). name_ko 바이오본드주사 / name_en Bio-Bond Injection / name_ja バイオボンド注射 / name_zh 生物键注射(임시).
+  - treatments INSERT 1건 — id 894, standard_treatment_id FK 연결.
+  - clinic_treatments INSERT 1건 — id 39196 (clinic_id 6, priority 12, price_krw NULL, price_note "상담 시 안내").
+  - concerns INSERT 4건 — id 197 지방흡입 후 섬유화 / 198 얼굴 라인 섬유화 / 199 이마 섬유화 / 200 눈꺼풀 섬유화. 4개 언어 ko/en/ja/zh 전체 작성, concern_group 부작용·교정.
+  - clinic_concerns INSERT 4건 — id 21623~21626 (clinic 6 ↔ 신규 4건, source bio-bond-injection-2026-12-11). 기존 3건(28 이중턱, 152 수술 후 유착, 177 섬유화 조직)은 이미 매핑되어 재사용.
+  - treatment_concerns INSERT 7건 — treatment 894 ↔ concern (177, 152, 28, 197, 198, 199, 200). 기존 3 + 신규 4.
+  - encyclopedia INSERT 1건 — id 167, slug bio-bond-injection, category treatment(CHECK 제약: treatment/device/surgery 중 하나). 4개 언어 title/summary/overview/mechanism/effects/duration/recovery/side_effects/price_range/target_audience 전체 작성. related_concerns ARRAY[177,152,28,197,198,199,200], search_keywords 12개.
+  - encyclopedia_treatment_map INSERT 1건 — id bea51db8-3381-40a3-8b15-9d044dfd026c (match_type exact, confidence 1.0).
+- 결정사항:
+  - A-a: 결절제거주사와 동일 카테고리(부작용·교정) + sort_order 12.
+  - B-a'(수정안): 기존 concerns 3건 재활용 + 신규 4건만 신설 (원안 B-a 6건 신설 → 중복 회피).
+  - C-b: ja/zh 1차 번역 포함(zh 生物键注射 임시, 원장 확인 필요).
+  - D-a: clinic_treatments.price_krw NULL (price_note "상담 시 안내").
+  - E-a: encyclopedia 4언어 전체 본문 작성 (결절제거주사 165는 스켈레톤이지만 바이오본드는 완전 작성).
+- 실행 중 발견 사항 (문서 저장소 운영 참고):
+  - standard_treatments.category_order NOT NULL 컬럼 누락 발견(1차 INSERT 실패) → 부작용·교정 카테고리는 9 사용.
+  - encyclopedia.category CHECK 제약 발견(treatment/device/surgery만 허용) → 부작용·교정이 아닌 treatment 사용. category_ko 필드와 혼동 주의.
+  - treatment_concerns.treatment_id FK 대상은 clinic_treatments가 아닌 treatments 테이블(1차 INSERT 실패로 확정). DATA-006에서도 동일 구조였음을 재확인.
+- 결절제거주사(DATA-006)와의 구분: 결절제거주사는 필러·부스터 결절·흉살 대상, 바이오본드주사는 과증식된 섬유화 조직 대상. 1차 소스에서 명확히 분리된 시술.
+- 상세: [clinic-6-cham.md](../s8-operations/clinics/clinic-6-cham.md)
 
 ---
 
