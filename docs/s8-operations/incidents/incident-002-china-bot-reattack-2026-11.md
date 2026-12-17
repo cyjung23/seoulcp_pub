@@ -6,7 +6,7 @@
 - **영향**: Supabase STATUS Unhealthy, API Gateway Success Rate 98.3% → 15.2% 폭락
 
 ## 증상
-- 2026-11-10: Supabase "Disk IO Budget 소진 임박" 경고 메일 재발 (PERF-001 적용 5일 후)
+- 2026-11-10: Supabase "Disk IO Budget 소진 임박" 경고 메일 재발 (PERF-003 적용 5일 후)
 - 2026-11-12: Supabase 대시보드 STATUS Unhealthy, CPU/Disk/RAM 0% 표시 + "Conns Unavailable"
 - Total Requests 7,329건 / 24h (평소 24,724건의 1/3), Success Rate 15.2%
 - API Gateway 7,177건 중 ERRORS 6,073건 (85% 실패)
@@ -21,7 +21,7 @@
 - 기타 Baiduspider 408건, 추가 IP(178.238.230.225, 23.251.135.142 등) 활동
 - Vercel Observability: Vercel Functions **Timeout 9%** 확인 (정상 1~2%)
 - Firewall이 Challenge/Deny 3.5k+1.3k 처리했으나 통과한 봇이 여전히 Supabase 과부하 유발
-- PERF-001(ISR 60→3600)로 쿼리는 줄였으나, 공격량이 커서 근본 해결 안 됨
+- PERF-003(ISR 60→3600)로 쿼리는 줄였으나, 공격량이 커서 근본 해결 안 됨
 
 ## 조치
 ### Vercel Firewall (AS 단위 Challenge 규칙 3개 신설)
@@ -51,10 +51,10 @@
 
 ## 관련 변경
 - 코드 변경 없음 (Vercel Firewall 콘솔 설정만)
-- 관련: OPS-001 (incident-001, 10월 1차 봇 공격), PERF-001 (ISR 상향, 2026-11-05)
+- 관련: OPS-001 (incident-001, 10월 1차 봇 공격), PERF-003 (ISR 상향, 2026-11-05)
 
 ## 교훈
 - **IP 단위보다 AS 단위 차단이 압도적으로 효과적** (IP는 계속 바뀌지만 AS는 고정)
 - Challenge는 Deny보다 유연 — 실사용자 접근성 유지하면서 봇 차단 가능 (다국어 페이지 운영 정책과 양립)
-- 봇 공격은 월 1회 이상 재발 패턴 — PERF-001 같은 쿼리 최적화만으로는 부족, Firewall 레벨 차단 필수
+- 봇 공격은 월 1회 이상 재발 패턴 — PERF-003 같은 쿼리 최적화만으로는 부족, Firewall 레벨 차단 필수
 - Vercel Observability의 Functions Timeout % 지표가 봇 공격 조기 탐지에 유용 (9% 넘으면 공격 의심)

@@ -303,7 +303,7 @@
 
 **관련 이력**:
 - SEO-012 seoulclinicpick.com 메인 전환 계획 → 취소 (DEC-056 → DEC-058 번복, seoulcp.com 유지)
-- PERF-001 clinic 상세 ISR revalidate 60→3600s (2026-11-05, commit 4cd3777)
+- PERF-003 clinic 상세 ISR revalidate 60→3600s (2026-11-05, commit 4cd3777)
 - FIX-003 ja/zh 시술명 fallback 1차
 - FIX-004 ja/zh name_en fallback 2차 (pending, 2,000+ clinic 영향)
 
@@ -362,7 +362,7 @@
 |---|---|---|
 | v2.39 | 2026-12-17 | OPS-006 AI 크롤러 규칙 비활성화 사건, Firewall/다운그레이드 정책 신설 |
 | v2.38 | 2026-12-11 | DATA-015 참의원 바이오본드주사 신규 시술 (clinic 6) |
-| v2.37 | 2026-11-13 | PERF-001 ISR 상향, OPS-002 중국 AS 봇 재공격, OPS-003 Vercel Pro 전환, CASE-005 클림의원 명동점 정정 |
+| v2.37 | 2026-11-13 | PERF-003 ISR 상향, OPS-002 중국 AS 봇 재공격, OPS-003 Vercel Pro 전환, CASE-005 클림의원 명동점 정정 |
 | v2.36 | 2026-11-03 | CASE-003 셀린의원 홍대점 신규, CASE-004 닥터파마니의원 전환, OPS-001 |
 | v2.35 | 2026-10-13 | DATA-009 라리성형외과, i18n 진료시간 치환 수정 |
 | v2.34 | — | ISR caching 도입 |
@@ -382,7 +382,7 @@
 - 전부 완료, 각각 incident 문서 존재
 - OPS-003/006의 후속으로 Vercel Pro 유지 상태, 2027-01-19 다운그레이드 D-day
 
-**성능** (PERF-001):
+**성능** (PERF-003):
 - clinic 상세 ISR revalidate 60→3600s (부분 효과, 근본 원인은 OPS-002 봇이었음)
 
 **문서 구조 개편** (2026-11-13):
@@ -403,7 +403,7 @@
 ### OPS-001 (2026-10-26~30) — Vercel Hobby CPU 205% 초과
 - 원인: 봇 어뷰즈 (초기 Firewall 미설정)
 - 조치: Firewall Bot Protection + AI Bots + Supabase Restart
-- 후속: PERF-001 (ISR 상향)
+- 후속: PERF-003 (ISR 상향)
 
 ### OPS-002 (2026-11-10~12) — 중국 AS 봇 재공격
 - 원인: UCLOUD HK (AS135377), China Unicom (AS4837), China Telecom (AS4134)

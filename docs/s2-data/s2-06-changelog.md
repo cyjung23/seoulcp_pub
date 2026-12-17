@@ -72,9 +72,9 @@
 - 결절제거주사(DATA-006)와의 구분: 결절제거주사는 필러·부스터 결절·흉살 대상, 바이오본드주사는 과증식된 섬유화 조직 대상. 1차 소스에서 명확히 분리된 시술.
 - 상세: [clinic-6-cham.md](../s8-operations/clinics/clinic-6-cham.md)
 
-## v2.37 (2026-11-13) — PERF-001 ISR 상향 + OPS-002 중국 AS 봇 재공격 대응 + OPS-003 Vercel Pro 전환 + CASE-005 클림의원 명동점 정정
+## v2.37 (2026-11-13) — PERF-003 ISR 상향 + OPS-002 중국 AS 봇 재공격 대응 + OPS-003 Vercel Pro 전환 + CASE-005 클림의원 명동점 정정
 
-### PERF-001 (성능 개선, 2026-11-05) ✅
+### PERF-003 (구 PERF-001, 성능 개선, 2026-11-05) ✅
 - `src/app/[locale]/clinics/[id]/page.tsx` ISR `revalidate` 60초 → 3600초(1시간) 상향. Supabase "Disk IO Budget 소진 임박" 경고(2026-11-05) 1차 대응. 2,700+ clinic × 4개 언어 ISR 재생성으로 IO 과부하 완화 목적.
 - commit `4cd3777` (seoulcp main). 다른 페이지(wiki, home, clinics 목록)는 기존 3600~21600초 유지, search만 60초 유지.
 - 결과: 5일 후(11-10) Disk IO 경고 재발하여 부분 효과만 확인. 근본 원인은 OPS-002(봇 재공격)로 판명.
@@ -135,7 +135,7 @@
 - Supabase Unhealthy (API Gateway 611건 실패, Success Rate 0.2%) 동반 발생.
 - 조치: Vercel Firewall Bot Protection(Challenge) + AI Bots 토글 On, Supabase Restart. 복구 확인 (Success Rate 38%, STATUS Healthy).
 - 상세: `docs/s8-operations/incidents/incident-001-vercel-supabase-2026-10.md`.
-- 후속(별도 티켓): PERF-001 ISR revalidate 60→3600 상향 검토, middleware RATE_LIMIT_MAX 300→30~60 조정 검토.
+- 후속(별도 티켓): PERF-003 ISR revalidate 60→3600 상향 검토, middleware RATE_LIMIT_MAX 300→30~60 조정 검토.
 
 ### 보류·후속
 - FIX-004 수정 (ja/zh name_en 폴백 전역 버그).

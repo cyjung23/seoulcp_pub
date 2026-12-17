@@ -7,9 +7,9 @@
 | OPS-006 | Vercel Firewall "Block AI crawlers" 비활성화 → oai-searchbot 재공격 (2026-12-16~17) | ✅ 완료 | v2.39. Block AI crawlers 토글 OFF 상태에서 oai-searchbot 6.7K/24h 통과 → Supabase Success Rate 100%→85.1%, Postgres Errors 182건, API Gateway Errors 4,245건, DB Backup 실패(fa3ed8c). 근본 원인(가설): 2026-12-11 Hobby 다운그레이드 시 Custom Rules 3개 한도 초과분 자동 비활성화. 조치: 토글 ON 복구, Firewall Rules 통합(중국 AS 3개→1개 `Challenge China ASN traffic`), 활성 Rules 4→2개, Supabase Restart, 백업 재실행 성공, 복구 Success Rate 95.1%. 다운그레이드 일정 재조정: 2027-01-19. 상세: docs/s8-operations/incidents/incident-006-ai-crawler-rule-disabled-2026-12.md |
 | OPS-003 | Vercel Hobby Fluid Memory 한도 초과 → Pro 전환 + Spend Management 안전장치 (2026-11-13) | ✅ 완료 | v2.37. OPS-002 봇 공격 후폭풍으로 Hobby Fluid Memory 월 한도 초과, Deployments Paused. Vercel Pro 업그레이드($20/월) 즉시 복구. Spend Management Budget $20 + Pause On + Alert 50%/75%/100% 설정으로 과금 100% 차단. 다운그레이드 재조정: 2027-01-19 (OPS-006 rolling window 기준, 상세는 vercel-downgrade-policy.md). 상세: docs/s8-operations/incidents/incident-003-vercel-hobby-limit-2026-11.md |
 | OPS-002 | 중국 AS 봇 재공격 대응 (Vercel Firewall AS 단위 Challenge 3건) (2026-11-10~12) | ✅ 완료 | v2.37. UCLOUD HK(AS 135377)/China Unicom(AS 4837)/China Telecom(AS 4134) 봇 집중 공격으로 Supabase Unhealthy + API Gateway Success Rate 98.3%→15.2% 폭락, Vercel Functions Timeout 9%. Firewall Challenge 규칙 3개 신설(AS 단위, 중국어 페이지 유지 정책과 양립). Supabase 자체 회복(Restart 불필요). 조치 후 1시간 내 Success Rate 15.2%→100%. 상세: docs/s8-operations/incidents/incident-002-china-bot-reattack-2026-11.md |
-| DATA-014 | 클림의원 명동점(clinic 2840, CASE-005) 정보 정정 | ✅ 완료 | v2.37. VENTRIX 요청. name_ko "클림의원명동점"→"클림의원 명동점"(띄어쓰기 정정, 홍대점 일관), name_en "클림 Clinic명동점"→"Kleam Clinic Myeongdong"(네트워크 공식 표기, clinic 32 "Kleam Clinic Hongdae"와 일관), phone NULL→"02-773-5786", operating_hours NULL→"월~금 09:30~20:30, 토·일 09:00~18:00". 홍대점(32)과 FK/연계 없이 독립 관리(CASE-003 선례). clinics 테이블 name_ja·name_zh 컬럼 부재 재확인. 상세: docs/s8-operations/cases/case-005-kleam-clinic-myeongdong.md |
-| PERF-001 | clinic 상세 페이지 ISR revalidate 60→3600 상향 (Supabase Disk IO 1차 대응) | ✅ 완료 | v2.37. Supabase "Disk IO Budget 소진 임박" 경고(2026-11-05) 1차 대응. 2,700+ clinic × 4언어 ISR 재생성 부하 완화 목적. src/app/[locale]/clinics/[id]/page.tsx revalidate 60→3600초. seoulcp commit 4cd3777 (2026-11-05). 결과: 5일 후 재발, 근본 원인은 OPS-002 봇 공격으로 판명. 부분 효과만 확인 |
-| OPS-001 | Vercel/Supabase 무료 한도 초과·봇 어뷰즈 사건 (2026-10-26~30) | ✅ 완료 | v2.36. Vercel Hobby CPU 205% 초과로 seoulcp.com 접속 불가, Supabase Unhealthy 동반. Bytespider·중국 Urumqi 봇 어뷰즈 원인. Firewall Bot Protection(Challenge) + AI Bots On, Supabase Restart로 복구. 상세: docs/s8-operations/incidents/incident-001-vercel-supabase-2026-10.md. 후속: PERF-001 ISR revalidate 상향 |
+| DATA-014 | 클림의원 명동점(clinic 2840, CASE-005) 정보 정정 | ✅ 완료 | v2.37. VENTRIX 요청. name_ko "클림의원명동점"→"클림의원 명동점"(띄어쓰기 정정, 홍대점 일관), name_en "클림 Clinic명동점"→"Kleam Clinic Myeongdong"(네트워크 공식 표기, clinic 32 "Kleam Clinic Hongdae"와 일관), phone NULL→"02-773-5786", operating_hours NULL→"월~금 09:30~20:30, 토·일 09:00~18:00". 홍대점(32)과 FK/연계 없이 독립 관리(CASE-003 선례). clinics 테이블 name_ja·name_zh 컬럼 부재 재확인. 상세: docs/s8-operations/clinics/clinic-2840-kleam-myeongdong.md |
+| PERF-003 | clinic 상세 페이지 ISR revalidate 60→3600 상향 (Supabase Disk IO 1차 대응) | ✅ 완료 | v2.37. Supabase "Disk IO Budget 소진 임박" 경고(2026-11-05) 1차 대응. 2,700+ clinic × 4언어 ISR 재생성 부하 완화 목적. src/app/[locale]/clinics/[id]/page.tsx revalidate 60→3600초. seoulcp commit 4cd3777 (2026-11-05). 결과: 5일 후 재발, 근본 원인은 OPS-002 봇 공격으로 판명. 부분 효과만 확인 (구 PERF-001, 2026-12-17 ID 중복 정리) |
+| OPS-001 | Vercel/Supabase 무료 한도 초과·봇 어뷰즈 사건 (2026-10-26~30) | ✅ 완료 | v2.36. Vercel Hobby CPU 205% 초과로 seoulcp.com 접속 불가, Supabase Unhealthy 동반. Bytespider·중국 Urumqi 봇 어뷰즈 원인. Firewall Bot Protection(Challenge) + AI Bots On, Supabase Restart로 복구. 상세: docs/s8-operations/incidents/incident-001-vercel-supabase-2026-10.md. 후속: PERF-003 ISR revalidate 상향 |
 | FIX-004 | ja/zh 페이지 standard_treatments 다국어명 name_en 폴백 전역 버그 | 📋 대기 | v2.36 티켓 등록. 증상: name_ja·name_zh 존재해도 영문 표기. 영향: 2,000+ clinic ja/zh 페이지. 수정 대상: src/app/[locale]/clinics/[id]/page.tsx locale별 컬럼 선택 로직. FIX-003(진료시간)과 동종 버그 |
 | DATA-013 | 닥터파마니의원(clinic 485) clinic_devices 56건 반영 + devices 신규 39건·카테고리 3개 | ✅ 완료 | v2.36. 기존 devices 재사용 17건(Genesis id 164→169 중복 정리) + 신규 INSERT 39건. 신규 카테고리: 항노화 진단·항노화 치료·피부재생. manufacturer 가능 범위 내 채움 (결정 S-b, T-a, U-OK) |
 | DATA-012 | 닥터파마니의원(clinic 485) clinic_treatments 전면 교체 (3→72건) + standard_treatments 신규 "피부재생" 카테고리 | ✅ 완료 | v2.36. 기존 3건(18355·18356·18357) DELETE → 72건 INSERT (id 39123~39194). 3개 프로그램(Revitalization/Skin Revitalization/Signature Membership) 반영. standard_treatments 신규 카테고리 "피부재생" 신설 (결정 J) |
@@ -28,7 +28,7 @@
 | SEO-008 | 심술보 → jowl-sagging 슬러그 분리 | ✅ 완료 | concerns DB UPDATE + commit 69c7cf9 |
 | SEO-007 | CONCERN_SLUG_MAP 오타 수정 | ✅ 완료 | wide-cheekbones-cheeks, commit 22bae85 |
 | DATA-001 | 클리닉 2225/2226 오염 데이터 정리 | ✅ 완료 | website/description NULL 처리 (가비아 errdoc URL 제거) |
-| MON-003 | GEO 추세 비교 (2주차) | 📋 5/2 예정 | GA4 + GSC 데이터 비교 |
+| MON-003 | GEO 추세 비교 (2주차) | ✅ 완료 | v2.21 (2026-05-01) 실행. GA4 + GSC 2주차 비교 (중복 행 통합 2026-12-17) |
 | WO-033 | middleware → proxy.ts 마이그레이션 | 📋 대기 | Next.js 16 deprecation 대응 + locale prefix 자동보정 |
 | WO-034 | GSC 유효성 검사 트리거 + 모니터링 | 📋 대기 | 5xx/404/Soft 404 정리 확인, MON-003과 함께 진행 |
 | WO-035 | 빈 클리닉 데이터 자동 보강 | 📋 대기 | 네이버 플레이스 + 심평원 API 활용 |
@@ -43,7 +43,6 @@
 | MON-002 | GEO 효과 분석 | ✅ 1차 완료 | 6개국 유입, Reddit 포스팅 효과 확인 |
 | WO-031 | 관리자 대시보드 pending 뱃지 | ✅ 완료 | 가입승인/수정요청 건수 표시, commit f0f97d5 |
 | MKT-001 | 외부 마케팅 포스팅 | ⏳ 진행중 | Reddit(영어), Medium(영어+일본어), note.com(일본어) |
-| MON-003 | GEO 추세 비교 (2주 후) | 📋 대기 | 5/2 예정 |
 | WO-030 | 로고 디자인 + 파비콘 적용 | ⏳ 진행중 | 파비콘 완료, 로고 산출물 진행중 |
 | PERF-002 | 서버 측 페이지네이션 | 📋 대기 | 유입량 증가 시 검토 |
 | SEO-004 | Baidu 站长平台 등록 | 🔒 보류 | 해외 등록 일시 중단, 재개 시 진행 |
