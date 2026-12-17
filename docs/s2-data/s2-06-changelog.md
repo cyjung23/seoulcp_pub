@@ -25,7 +25,7 @@
 - Vercel Firewall `Block AI crawlers` 규칙이 토글 OFF 상태에서 oai-searchbot 6.7K/24h 통과
 - Supabase Success Rate 100%→85.1%, Postgres Errors 182건, DB Backup 실패 (fa3ed8c)
 - 조치: 토글 ON 복구, Supabase Restart, 백업 재실행 성공
-- 근본 원인(가설): 2026-12-17 Hobby 다운그레이드 시 Custom Rules 한도(3개) 초과분 자동 비활성화 추정
+- 근본 원인(가설): 2026-12-11 Hobby 다운그레이드 시 Custom Rules 한도(3개) 초과분 자동 비활성화 추정
 - 상세: ../s8-operations/incidents/incident-006-ai-crawler-rule-disabled-2026-12.md
 
 ### Firewall Rules 통합 ✅
@@ -42,6 +42,10 @@
 - `s8-operations/vercel-firewall-rules-policy.md` — Hobby 3개 한도, 주간 점검
 - `s8-operations/vercel-downgrade-policy.md` — Rolling window, D-day 절차
 
+
+---
+
+## v2.38 (2026-12-11) — DATA-015 참의원 바이오본드주사 신규 시술 등록
 
 ### DATA-015 (참의원 clinic 6, 신규 독점 시술) ✅
 - 요청: 병원 측 직접 요청. 참의원 홈페이지(cclinic.kr/bio-bond-injection/) 신규 시술 반영. DATA-006(결절제거주사) 이후 2번째 참의원 독점 시술 등록.
@@ -67,10 +71,6 @@
   - treatment_concerns.treatment_id FK 대상은 clinic_treatments가 아닌 treatments 테이블(1차 INSERT 실패로 확정). DATA-006에서도 동일 구조였음을 재확인.
 - 결절제거주사(DATA-006)와의 구분: 결절제거주사는 필러·부스터 결절·흉살 대상, 바이오본드주사는 과증식된 섬유화 조직 대상. 1차 소스에서 명확히 분리된 시술.
 - 상세: [clinic-6-cham.md](../s8-operations/clinics/clinic-6-cham.md)
-
----
-
-## v2.38 (2026-12-11) — DATA-015 참의원 바이오본드주사 신규 시술 등록
 
 ## v2.37 (2026-11-13) — PERF-001 ISR 상향 + OPS-002 중국 AS 봇 재공격 대응 + OPS-003 Vercel Pro 전환 + CASE-005 클림의원 명동점 정정
 
@@ -98,7 +98,7 @@
 - `clinics` UPDATE (id 2840, 클림의원 명동점): name_ko "클림의원명동점" → "클림의원 명동점" (띄어쓰기 정정, 홍대점 표기와 일관화), name_en "클림 Clinic명동점" → "Kleam Clinic Myeongdong" (네트워크 공식 영문 표기, clinic 32 홍대점 "Kleam Clinic Hongdae"와 일관), phone NULL → "02-773-5786", operating_hours NULL → "월~금 09:30~20:30, 토·일 09:00~18:00". name_en_source="official_request_2026-11-13".
 - 접근: clinic_id 유지, 요청 항목만 독립 정정 (DATA-005 정책). 클림 네트워크 홍대점(clinic 32)과 FK/연계 없이 독립 관리 (CASE-003 셀린 선례).
 - clinics 테이블 name_ja·name_zh 컬럼 부재 재확인 (CASE-004에서도 동일).
-- 상세: [cases/case-005-kleam-clinic-myeongdong.md](../s8-operations/cases/case-005-kleam-clinic-myeongdong.md)
+- 상세: [clinics/clinic-2840-kleam-myeongdong.md](../s8-operations/clinics/clinic-2840-kleam-myeongdong.md)
 
 ### FIX-004 (ja/zh name_en 폴백 전역 버그, 📋 대기)
 - v2.36 등록, 미착수 상태 유지. 수정 대상 `src/app/[locale]/clinics/[id]/page.tsx` locale별 컬럼 선택 로직 (FIX-003 동종 버그).
