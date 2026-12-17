@@ -1,4 +1,4 @@
-]633;E;head -9 /tmp/s2-06-changelog.backup3.md;159001f6-678c-4c66-ab1f-0fd0424de468]633;C]633;E;head -n 9 /tmp/s2-06-changelog.backup2.md;9a330de6-4ee7-402a-bc98-44f36734681d]633;C]633;E;head -n 9 /tmp/s2-06-changelog.backup.md;05fb77dd-4a17-435c-a8d3-ba1b6222969b]633;C# S2-06: 버전별 변경 사항 (활성)
+# S2-06: 버전별 변경 사항 (활성)
 
 **최종 갱신:** 2026-12-17
 **범위:** v2.18 (2026-04-19) ~ 현재

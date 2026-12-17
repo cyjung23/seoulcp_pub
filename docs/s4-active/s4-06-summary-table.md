@@ -1,4 +1,4 @@
-]633;E;head -n 5 /tmp/s4-06.backup2.md;9a330de6-4ee7-402a-bc98-44f36734681d]633;C]633;E;head -n 5 /tmp/s4-06.backup.md;05fb77dd-4a17-435c-a8d3-ba1b6222969b]633;C# 작업 현황 요약 (Summary Table)
+# 작업 현황 요약 (Summary Table)
 > 최종 업데이트: 2026-12-17
 
 | ID | 작업명 | 상태 | 비고 |
