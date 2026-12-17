@@ -1,13 +1,35 @@
 ]633;E;head -9 /tmp/s2-06-changelog.backup3.md;159001f6-678c-4c66-ab1f-0fd0424de468]633;C]633;E;head -n 9 /tmp/s2-06-changelog.backup2.md;9a330de6-4ee7-402a-bc98-44f36734681d]633;C]633;E;head -n 9 /tmp/s2-06-changelog.backup.md;05fb77dd-4a17-435c-a8d3-ba1b6222969b]633;C# S2-06: 버전별 변경 사항 (활성)
 
-**최종 갱신:** 2026-12-11
+**최종 갱신:** 2026-12-17
 **범위:** v2.18 (2026-04-19) ~ 현재
 **아카이브:** [v2.0 ~ v2.17 보기](./s2-06-changelog-archive-v2.0-v2.17.md)
 **전체 인덱스:** [버전 인덱스 보기](./s2-06-changelog-index.md)
 
 ---
 
-## v2.38 (2026-12-11) — DATA-015 참의원 바이오본드주사 신규 시술 등록
+## v2.39 (2026-12-17)
+
+### OPS-006: Block AI crawlers 비활성화 → oai-searchbot 재공격 ✅
+- Vercel Firewall `Block AI crawlers` 규칙이 토글 OFF 상태에서 oai-searchbot 6.7K/24h 통과
+- Supabase Success Rate 100%→85.1%, Postgres Errors 182건, DB Backup 실패 (fa3ed8c)
+- 조치: 토글 ON 복구, Supabase Restart, 백업 재실행 성공
+- 근본 원인(가설): 2026-12-17 Hobby 다운그레이드 시 Custom Rules 한도(3개) 초과분 자동 비활성화 추정
+- 상세: ../s8-operations/incidents/incident-006-ai-crawler-rule-disabled-2026-12.md
+
+### Firewall Rules 통합 ✅
+- 중국 AS 3개 규칙 → `Challenge China ASN traffic` 1개로 통합 (`AS Number Is any of 135377, 4837, 4134`)
+- 활성 Custom Rules: 4개 → 2개 (Hobby 3개 한도 여유 1개 확보)
+- 2026-12-18 이후: 비활성 3개 규칙 삭제 예정
+
+### 다운그레이드 일정 재조정 ✅
+- 기존: 2027-01-07 (OPS-005 2026-12-07 기준)
+- 변경: **2027-01-19 (월)** (OPS-006 2026-12-16 기준 rolling 30-day + 평일 버퍼)
+- 상세: ../s8-operations/vercel-downgrade-policy.md
+
+### 신규 정책 문서 ✅
+- `s8-operations/vercel-firewall-rules-policy.md` — Hobby 3개 한도, 주간 점검
+- `s8-operations/vercel-downgrade-policy.md` — Rolling window, D-day 절차
+
 
 ### DATA-015 (참의원 clinic 6, 신규 독점 시술) ✅
 - 요청: 병원 측 직접 요청. 참의원 홈페이지(cclinic.kr/bio-bond-injection/) 신규 시술 반영. DATA-006(결절제거주사) 이후 2번째 참의원 독점 시술 등록.
@@ -17,7 +39,7 @@
   - treatments INSERT 1건 — id 894, standard_treatment_id FK 연결.
   - clinic_treatments INSERT 1건 — id 39196 (clinic_id 6, priority 12, price_krw NULL, price_note "상담 시 안내").
   - concerns INSERT 4건 — id 197 지방흡입 후 섬유화 / 198 얼굴 라인 섬유화 / 199 이마 섬유화 / 200 눈꺼풀 섬유화. 4개 언어 ko/en/ja/zh 전체 작성, concern_group 부작용·교정.
-  - clinic_concerns INSERT 4건 — id 21623~21626 (clinic 6 ↔ 신규 4건, source bio-bond-injection-2026-12-11). 기존 3건(28 이중턱, 152 수술 후 유착, 177 섬유화 조직)은 이미 매핑되어 재사용.
+  - clinic_concerns INSERT 4건 — id 21623~21626 (clinic 6 ↔ 신규 4건, source bio-bond-injection-2026-12-17). 기존 3건(28 이중턱, 152 수술 후 유착, 177 섬유화 조직)은 이미 매핑되어 재사용.
   - treatment_concerns INSERT 7건 — treatment 894 ↔ concern (177, 152, 28, 197, 198, 199, 200). 기존 3 + 신규 4.
   - encyclopedia INSERT 1건 — id 167, slug bio-bond-injection, category treatment(CHECK 제약: treatment/device/surgery 중 하나). 4개 언어 title/summary/overview/mechanism/effects/duration/recovery/side_effects/price_range/target_audience 전체 작성. related_concerns ARRAY[177,152,28,197,198,199,200], search_keywords 12개.
   - encyclopedia_treatment_map INSERT 1건 — id bea51db8-3381-40a3-8b15-9d044dfd026c (match_type exact, confidence 1.0).
@@ -35,6 +57,8 @@
 - 상세: [clinic-6-cham.md](../s8-operations/clinics/clinic-6-cham.md)
 
 ---
+
+## v2.38 (2026-12-11) — DATA-015 참의원 바이오본드주사 신규 시술 등록
 
 ## v2.37 (2026-11-13) — PERF-001 ISR 상향 + OPS-002 중국 AS 봇 재공격 대응 + OPS-003 Vercel Pro 전환 + CASE-005 클림의원 명동점 정정
 
