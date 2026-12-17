@@ -87,10 +87,10 @@
 
 ### Codespace 작업 환경
 
-원장님은 Codespaces 하나에서 작업. 그 안에 두 저장소가 clone됨.
+원장님은 저장소별 Codespace 분리 운영 (2026-12-17 확인).
 
-- `/workspaces/seoulcp/` — 소스코드 (Private 저장소)
-- `/workspaces/seoulcp_pub/` — 표준문서 (Public 저장소, 현재 사용)
+- seoulcp Codespace: `/workspaces/seoulcp/` — 소스코드 (Private 저장소)
+- seoulcp_pub Codespace: `/workspaces/seoulcp_pub/` — 표준문서 (Public 저장소)
 
 **중요 (실수 6 재발 방지)**: 문서 수정은 반드시 `/workspaces/seoulcp_pub/`에서 수행, 거기서 push. seoulcp Codespace 권한으로 seoulcp_pub에 push 시도하면 403 에러. push 전에 `pwd && git remote -v` 확인 필수.
 
@@ -513,7 +513,7 @@
 
 - **DEC-048**: 저장소 이원화 (seoulcp 코드 / seoulcp_pub 문서+백업)
 - **DEC-055**: 백업 아키텍처 — GitHub Actions 매일 KST 09:00 pg_dump → seoulcp_pub/db-backup/ 직접 commit
-- **DEC-057** (보류): 문서 구조 개편 후속 결정, 2026-11-13 진행 중단
+- **DEC-057**: 결번 (본문 기록 없음, 2026-12-17 확인. 과거 기재 "문서 구조 개편 후속 결정, 보류"는 근거 미확인)
 
 ### 도메인·SEO
 
@@ -600,7 +600,7 @@
 ### Phase 1: 환경 확인 (10분)
 
 1. Codespace 열기 → `pwd` 확인 (/workspaces/seoulcp 또는 seoulcp_pub)
-2. 두 저장소 상태:
+2. 저장소 상태 (각 Codespace에서 해당 줄만 실행):
 
        cd /workspaces/seoulcp && git status && git log --oneline -3
        cd /workspaces/seoulcp_pub && git status && git log --oneline -3

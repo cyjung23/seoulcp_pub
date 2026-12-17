@@ -33,10 +33,10 @@
 
 ### 작업 환경
 
-원장님은 `seoulcp` Codespaces 하나에서 터미널만 사용한다. 그 안에 `seoulcp_pub`가 clone되어 있다.
+원장님은 저장소별로 Codespace를 분리해 터미널만 사용한다 (2026-12-17 확인).
 
-- `/workspaces/seoulcp/` — 소스코드 (Private)
-- `/workspaces/seoulcp_pub/` — 표준문서 저장소 (Public, 현재 사용)
+- seoulcp Codespace: `/workspaces/seoulcp/` — 소스코드 (Private)
+- seoulcp_pub Codespace: `/workspaces/seoulcp_pub/` — 표준문서 저장소 (Public)
 
 **중요**: 문서 수정 작업은 반드시 `/workspaces/seoulcp_pub/`에서 수행하고 해당 저장소로 push한다. `seoulcp` Codespace 권한으로 `seoulcp_pub`에 push 시도하면 403 에러가 발생한다.
 
