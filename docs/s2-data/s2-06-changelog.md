@@ -19,6 +19,16 @@
 - s4-06-summary-table.md, s2-06-changelog.md 1행에 VS Code 터미널 제어문자 혼입 → 제거
 - 재발 방지: ai-pitfalls.md "실수 8" 등록
 
+### 문서 중복·오류 정리 ✅
+- PERF-001 ID 중복: 11-05 ISR 건 → PERF-003 (s4-06·changelog·s7-03·incident-002). 04-21 wiki 건은 PERF-001 유지
+- MON-003 중복 행 통합 → ✅ 완료 (v2.21 실행 기록)
+- DATA-014·v2.37 CASE-005 링크: 삭제된 cases/ → clinics/clinic-2840-kleam-myeongdong.md
+- v2.39에 잘못 들어간 DATA-015 블록 → v2.38로 이동. OPS-006 다운그레이드 날짜 오기(12-17 → 12-11) 정정
+- s5-06 DEC 요약표에 DEC-045~058 추가, DEC-057 결번 처리
+- README·s7-03: "Codespace 하나" → 저장소별 Codespace 분리 운영으로 정정
+- 미해결: WO-040 (Supabase explicit-grant, 마감 2026-10-30) 대응 여부 미확인 → 별도 확인
+- 재발 방지: ai-pitfalls.md "실수 9" 등록
+
 ## v2.39 (2026-12-17)
 
 ### OPS-006: Block AI crawlers 비활성화 → oai-searchbot 재공격 ✅
