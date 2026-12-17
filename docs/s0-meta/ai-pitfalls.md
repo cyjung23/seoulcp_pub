@@ -187,6 +187,7 @@ AI는 다음 스타일 규칙을 따라야 합니다. 위반 시 토큰 낭비�
 
 - **모든 날짜는 KST 기준**. UTC 사용 시 명시
 - **Supabase 플랜은 Free (Nano)**. 과도한 쿼리·백업은 Disk IO Budget 소진 유발
+- **신규 public 테이블은 GRANT 필수** (Supabase 2026-10-30 정책, WO-040): 새 테이블은 Data API에 자동 노출되지 않음. 생성 직후 `GRANT SELECT ON public.테이블명 TO anon, authenticated;` 등 필요한 권한 + RLS 정책 설정. 기존 테이블은 영향 없음
 - **Vercel Hobby 제약**: Custom Firewall Rules 3개, IP Blocking 10개. 다운그레이드 전 반드시 3개 이하로 축소
 - **봇 공격 재발 주기 평균 10일**. 최근 공격 종료일 + 30일이 Hobby rolling window 종료 기준
 - **커밋 메시지 컨벤션**: 코드는 `feat(...)` / 문서는 `docs(...)`. 상세는 `docs/s2-data/clinic-change-request-manual.md`

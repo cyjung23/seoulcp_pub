@@ -10,7 +10,7 @@
 | DATA-014 | 클림의원 명동점(clinic 2840, CASE-005) 정보 정정 | ✅ 완료 | v2.37. VENTRIX 요청. name_ko "클림의원명동점"→"클림의원 명동점"(띄어쓰기 정정, 홍대점 일관), name_en "클림 Clinic명동점"→"Kleam Clinic Myeongdong"(네트워크 공식 표기, clinic 32 "Kleam Clinic Hongdae"와 일관), phone NULL→"02-773-5786", operating_hours NULL→"월~금 09:30~20:30, 토·일 09:00~18:00". 홍대점(32)과 FK/연계 없이 독립 관리(CASE-003 선례). clinics 테이블 name_ja·name_zh 컬럼 부재 재확인. 상세: docs/s8-operations/clinics/clinic-2840-kleam-myeongdong.md |
 | PERF-003 | clinic 상세 페이지 ISR revalidate 60→3600 상향 (Supabase Disk IO 1차 대응) | ✅ 완료 | v2.37. Supabase "Disk IO Budget 소진 임박" 경고(2026-11-05) 1차 대응. 2,700+ clinic × 4언어 ISR 재생성 부하 완화 목적. src/app/[locale]/clinics/[id]/page.tsx revalidate 60→3600초. seoulcp commit 4cd3777 (2026-11-05). 결과: 5일 후 재발, 근본 원인은 OPS-002 봇 공격으로 판명. 부분 효과만 확인 (구 PERF-001, 2026-12-17 ID 중복 정리) |
 | OPS-001 | Vercel/Supabase 무료 한도 초과·봇 어뷰즈 사건 (2026-10-26~30) | ✅ 완료 | v2.36. Vercel Hobby CPU 205% 초과로 seoulcp.com 접속 불가, Supabase Unhealthy 동반. Bytespider·중국 Urumqi 봇 어뷰즈 원인. Firewall Bot Protection(Challenge) + AI Bots On, Supabase Restart로 복구. 상세: docs/s8-operations/incidents/incident-001-vercel-supabase-2026-10.md. 후속: PERF-003 ISR revalidate 상향 |
-| FIX-004 | ja/zh 페이지 standard_treatments 다국어명 name_en 폴백 전역 버그 | 📋 대기 | v2.36 티켓 등록. 증상: name_ja·name_zh 존재해도 영문 표기. 영향: 2,000+ clinic ja/zh 페이지. 수정 대상: src/app/[locale]/clinics/[id]/page.tsx locale별 컬럼 선택 로직. FIX-003(진료시간)과 동종 버그 |
+| FIX-004 | ja/zh 페이지 standard_treatments 다국어명 name_en 폴백 전역 버그 | 🔒 보류 | 2026-12-17 원장 결정: ja/zh 접속자 적음, 다국어 보강 시 함께 처리. 수정 대상: src/app/[locale]/clinics/[id]/page.tsx |
 | DATA-013 | 닥터파마니의원(clinic 485) clinic_devices 56건 반영 + devices 신규 39건·카테고리 3개 | ✅ 완료 | v2.36. 기존 devices 재사용 17건(Genesis id 164→169 중복 정리) + 신규 INSERT 39건. 신규 카테고리: 항노화 진단·항노화 치료·피부재생. manufacturer 가능 범위 내 채움 (결정 S-b, T-a, U-OK) |
 | DATA-012 | 닥터파마니의원(clinic 485) clinic_treatments 전면 교체 (3→72건) + standard_treatments 신규 "피부재생" 카테고리 | ✅ 완료 | v2.36. 기존 3건(18355·18356·18357) DELETE → 72건 INSERT (id 39123~39194). 3개 프로그램(Revitalization/Skin Revitalization/Signature Membership) 반영. standard_treatments 신규 카테고리 "피부재생" 신설 (결정 J) |
 | DATA-011 | 닥터파마니의원 (구 메이린청담, clinic 485) 전환 — 접근 B (clinic_id 유지, 전면 교체) | ✅ 완료 | v2.36 (CASE-004). GeoWise 요청, 2023년 개설신고증명서 명칭 변경 후행 반영. clinics UPDATE: name_ko '닥터파마니의원', website drparmani.com, specialties ["항노화","피부항노화","리프팅","안티에이징","웰니스"], operating_hours·doctors·description 전면 교체. 메이린 네트워크 탈퇴, 타 지점(1170·1995·875) 연결 없음 확인. maylincheongdam.com 리디렉션 없음 |
@@ -32,7 +32,7 @@
 | WO-033 | middleware → proxy.ts 마이그레이션 | 📋 대기 | Next.js 16 deprecation 대응 + locale prefix 자동보정 |
 | WO-034 | GSC 유효성 검사 트리거 + 모니터링 | 📋 대기 | 5xx/404/Soft 404 정리 확인, MON-003과 함께 진행 |
 | WO-035 | 빈 클리닉 데이터 자동 보강 | 📋 대기 | 네이버 플레이스 + 심평원 API 활용 |
-| WO-040 | Supabase Data API explicit-grant 정책 대응 | 📋 대기 | 2026-10-30 강제 적용 전 완료, Security Advisor 점검 + 신규 테이블 GRANT 템플릿 SOP화 |
+| WO-040 | Supabase Data API explicit-grant 정책 대응 | ✅ 완료 | 2026-12-17 종결. 기존 테이블은 권한 유지로 영향 없음. 신규 public 테이블 생성 시 GRANT 필수 (ai-pitfalls 기타 주의사항) |
 | WO-037 | changelog 분리 + 인수인계 효율화 | 📋 대기 | 활성/아카이브 분리 + 인덱스 신설 |
 | SEO-006 | Organization JSON-LD (브랜드 인식 강화) | ✅ 완료 | layout.tsx에 구조화 데이터 추가, commit 0f12fcf |
 | SEO-005 | seoulclinicpick.com → seoulcp.com 301 리다이렉트 | ✅ 완료 | Vercel + 가비아 DNS |
