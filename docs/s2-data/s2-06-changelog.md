@@ -7,6 +7,18 @@
 
 ---
 
+## v2.40 (2026-12-17) — 문서 정합성 정리 (기획팀5.5 인수 첫 작업)
+
+### DEC-058: 메인 도메인 seoulcp.com 유지 (DEC-056 번복) ✅
+- seoulclinicpick.com 메인 전환 계획(DEC-056, 2026-10-14) 취소. SEO 개선 효과가 크지 않다고 판단
+- SEO-012 → 🚫 취소. seoulclinicpick.com → seoulcp.com 301(SEO-005) 유지
+- README·s7-03 인수인계서의 DEC-056 반대 방향 기술 오류 정정 (5곳)
+- 상세: ../s5-decisions/s5-07-dec055-064.md (DEC-058)
+
+### 터미널 제어문자(OSC 633) 오염 제거 ✅
+- s4-06-summary-table.md, s2-06-changelog.md 1행에 VS Code 터미널 제어문자 혼입 → 제거
+- 재발 방지: ai-pitfalls.md "실수 8" 등록
+
 ## v2.39 (2026-12-17)
 
 ### OPS-006: Block AI crawlers 비활성화 → oai-searchbot 재공격 ✅

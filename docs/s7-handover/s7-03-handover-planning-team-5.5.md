@@ -8,7 +8,7 @@
 **필독 전제 문서** (이 문서 읽기 전에 아래 3개 먼저 숙지):
 1. `/README.md` (저장소 루트) — 저장소 구조·AI 규칙·운영 긴급 대응 경로
 2. `docs/s0-meta/ai-onboarding.md` — AI 세션 시작 체크리스트
-3. `docs/s0-meta/ai-pitfalls.md` — 과거 AI 반복 실수 7가지 + 원장 작업 스타일 규칙
+3. `docs/s0-meta/ai-pitfalls.md` — 과거 AI 반복 실수 8가지 + 원장 작업 스타일 규칙
 
 ---
 
@@ -614,7 +614,7 @@
 1. `/workspaces/seoulcp/README.md` (5분) — 저장소 구조만
 2. `/workspaces/seoulcp_pub/README.md` (10분) — AI 규칙·운영 긴급 대응·문서 구조
 3. `docs/s0-meta/ai-onboarding.md` (5분) — 세션 체크리스트
-4. `docs/s0-meta/ai-pitfalls.md` (10분) — **실수 7가지 숙지 필수**
+4. `docs/s0-meta/ai-pitfalls.md` (10분) — **실수 8가지 숙지 필수**
 5. 이 문서 (`docs/s7-handover/s7-03-handover-planning-team-5.5.md`) 전체
 
 ### Phase 3: 현재 상황 파악 (20분)
