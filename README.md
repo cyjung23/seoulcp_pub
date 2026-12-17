@@ -70,7 +70,7 @@
 
 Supabase DB는 매일 KST 09:00에 GitHub Actions가 `pg_dump` → `seoulcp_pub/db-backup/`에 직접 커밋. 상세: `docs/s3-completed/s3-03-backup.md`. 백업 실패 시 https://github.com/cyjung23/seoulcp/actions 에서 Re-run.
 
-**관련 의사결정**: DEC-048 (저장소 이원화), DEC-055 (백업 아키텍처), DEC-056 (seoulclinicpick.com 메인 전환).
+**관련 의사결정**: DEC-048 (저장소 이원화), DEC-055 (백업 아키텍처), DEC-058 (seoulcp.com 메인 유지, DEC-056 번복).
 
 ---
 

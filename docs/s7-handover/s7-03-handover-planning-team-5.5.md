@@ -17,7 +17,7 @@
 ### 서비스 정보
 - **서비스명**: Seoul Clinic Pick (SCP)
 - **URL**: https://seoulcp.com
-- **도메인(리다이렉트)**: https://seoulclinicpick.com → seoulcp.com (301, DEC-056)
+- **도메인(리다이렉트)**: https://seoulclinicpick.com → seoulcp.com (301, SEO-005. 메인 도메인 유지: DEC-058)
 - **설명**: 서울 미용/성형 클리닉 비교 검색 플랫폼
 - **타겟**: 한국 미용시술에 관심 있는 외국인 (해외 우선) + 국내 사용자
 - **표준 언어**: 영어(defaultLocale=en, 2026-05-01~). 한국어는 크롤링 원천 보존, 표준 페이지는 영어
@@ -223,7 +223,7 @@
 3. `docs/s4-active/s4-06-summary-table.md` — 티켓 행
 4. (정책 변경 수반 시) `docs/s8-operations/vercel-firewall-rules-policy.md` / `vercel-downgrade-policy.md` 갱신
 
-**의사결정** (예: DEC-056 메인 도메인 전환)
+**의사결정** (예: DEC-058 메인 도메인 유지)
 1. `docs/s5-decisions/s5-NN-decXXX-XXX.md` — 결정 로그
 2. 관련 기술문서에 결정 반영
 
@@ -302,7 +302,7 @@
 6. 변경 후 Vercel 재배포 대기 → GSC URL 검사 도구로 재크롤링 요청
 
 **관련 이력**:
-- SEO-012 seoulclinicpick.com → seoulcp.com 메인 전환 (DEC-056)
+- SEO-012 seoulclinicpick.com 메인 전환 계획 → 취소 (DEC-056 → DEC-058 번복, seoulcp.com 유지)
 - PERF-001 clinic 상세 ISR revalidate 60→3600s (2026-11-05, commit 4cd3777)
 - FIX-003 ja/zh 시술명 fallback 1차
 - FIX-004 ja/zh name_en fallback 2차 (pending, 2,000+ clinic 영향)
@@ -391,7 +391,7 @@
 - clinic-change-requests.md 폐지
 
 **인프라**:
-- DEC-056 seoulclinicpick.com → seoulcp.com 메인 전환 (SEO-012)
+- DEC-058 seoulcp.com 메인 유지 (DEC-056 seoulclinicpick.com 전환 계획 번복, SEO-012 취소)
 - 봇 차단 체계 정비 (Vercel Firewall Bot Management + AI Bots Deny + Custom Rules 2개)
 
 ---
@@ -517,9 +517,9 @@
 
 ### 도메인·SEO
 
-- **DEC-056**: seoulclinicpick.com → seoulcp.com 메인 전환 (301 리다이렉트, 2026-11-03경)
-  - 이유: 짧은 도메인이 네이버 색인·사용자 기억 유리
-  - 영향: 모든 외부 링크·GSC·sitemap 재설정
+- **DEC-056** (2026-10-14, 번복됨): seoulclinicpick.com 메인 전환 계획 (브랜치 분리, Phase 1~4)
+- **DEC-058** (2026-12-17): seoulcp.com 메인 유지, DEC-056 번복. 이유: 도메인 전환의 SEO 개선 효과가 크지 않다고 판단
+  - 결과: SEO-012 취소. seoulclinicpick.com → seoulcp.com 301 리디렉션(SEO-005) 유지
 
 ### DB·콘텐츠
 
