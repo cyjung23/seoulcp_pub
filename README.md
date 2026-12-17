@@ -16,7 +16,7 @@
 1. **[docs/s0-meta/ai-onboarding.md](./docs/s0-meta/ai-onboarding.md)** — 1분/5분 파악 체크리스트, 작업 흐름, 템플릿
 2. **[docs/s0-meta/ai-pitfalls.md](./docs/s0-meta/ai-pitfalls.md)** — 과거 AI 반복 실수 모음과 교정법 (실수 재발 방지)
 
-문서 색인 전체: [docs/README.md](./docs/README.md)
+문서 섹션별 안내는 아래 "문서 구조" 표 참조. 세션 체크리스트는 [docs/s0-meta/ai-onboarding.md](./docs/s0-meta/ai-onboarding.md).
 
 ---
 
