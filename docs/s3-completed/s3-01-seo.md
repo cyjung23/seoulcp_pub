@@ -1,4 +1,4 @@
-# S3-01: SEO 시리즈 (SEO-001 ~ SEO-005)
+# S3-01: SEO 시리즈 (SEO-001 ~ SEO-004, SEO-014)
 
 **최종 갱신:** 2026-04-10
 
@@ -26,6 +26,6 @@
 - 2026-04-07 기준 색인 1페이지만 확인 (CSR 방식으로 Yeti 본문 수집 불가)
 - 2026-04-10 웹 페이지 수집 요청 20개 URL 제출
 
-## SEO-005 — Naver Analytics 설치
+## SEO-014 — Naver Analytics 설치 (구 SEO-005, 2026-12-18 ID 중복 정리)
 - 작업일: 2026-04-01. 상태: 완료.
 - 추적 ID wa:1632b4d20412f40, wcslog.js, strategy="afterInteractive"
