@@ -26,10 +26,10 @@
 
 | 저장소 | 공개 | 내용 |
 |---|---|---|
-| `cyjung23/seoulcp` | Private | 서비스 소스코드 |
-| `cyjung23/seoulcp_pub` | Public | 표준문서(`docs/`) + DB 덤프(`db-backup/`) |
+| `cyjung23/seoulcp` | Private | 서비스 소스코드 + DB 덤프(`db-backup/`) |
+| `cyjung23/seoulcp_pub` | Public | 표준문서(`docs/`) |
 
-**원칙**: 표준문서는 `seoulcp_pub`에만 저장한다. `seoulcp`에 표준문서나 DB 백업을 두지 않는다.
+**원칙**: 표준문서는 `seoulcp_pub`에만 저장한다. DB 백업은 개인정보 보호를 위해 `seoulcp`(Private)에만 둔다 (DEC-059).
 
 ### 작업 환경
 
@@ -68,9 +68,9 @@
 
 ### 백업
 
-Supabase DB는 매일 KST 09:00에 GitHub Actions가 `pg_dump` → `seoulcp_pub/db-backup/`에 직접 커밋. 상세: `docs/s3-completed/s3-03-backup.md`. 백업 실패 시 https://github.com/cyjung23/seoulcp/actions 에서 Re-run.
+Supabase DB는 매일 KST 09:00에 GitHub Actions(`.github/workflows/backup.yml`)가 `supabase db dump` → `seoulcp/db-backup/`(Private)에 직접 커밋 (roles·schema·data.sql). 상세: `docs/s3-completed/s3-03-backup.md`. 백업 실패 시 https://github.com/cyjung23/seoulcp/actions 에서 Re-run.
 
-**관련 의사결정**: DEC-048 (저장소 이원화), DEC-055 (백업 아키텍처), DEC-058 (seoulcp.com 메인 유지, DEC-056 번복).
+**관련 의사결정**: DEC-048 (저장소 이원화), DEC-055 (백업 아키텍처), DEC-059 (백업 위치 seoulcp 확정), DEC-058 (seoulcp.com 메인 유지, DEC-056 번복).
 
 ---
 
