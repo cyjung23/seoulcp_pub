@@ -122,7 +122,7 @@
 - **Spend Management**: Budget $20, Pause On, Alert 50%/75%/100%
 - **Firewall Custom Rules** (현재 2개, Hobby 한도 3개 대비 여유 1개):
   1. Block AI crawlers (Deny) — OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, anthropic-ai, PerplexityBot, Meta-ExternalAgent
-  2. Challenge China ASN traffic (Challenge) — AS 135377, 4837, 4134 통합
+  2. Challenge abusive ASN traffic (Challenge) — AS 135377, 4837, 4134, 402944 (2026-12-18 이름 변경·Andelis 추가)
 - **환경변수**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
 
 ### Supabase
@@ -451,7 +451,7 @@
 
 - **OPS-006 복구 후 24시간 관찰 (2026-12-18 오전 10시까지)**
   - Supabase Success Rate 95%+ 유지 확인
-  - Firewall "Challenge China ASN traffic" 통합 규칙 Challenged 카운트 정상성 확인
+  - Firewall "Challenge abusive ASN traffic" 통합 규칙 Challenged 카운트 정상성 확인
   - 이상 없으면 기존 비활성 3개 규칙 (Challenge UCLOUD HK, AS 4837, China Telecom) 삭제
   - **중요**: 2027-01-19 다운그레이드 전까지는 Custom Rules 2개 체제 유지
 
@@ -500,7 +500,7 @@
 
 - 평균 10일 주기 → 다음 공격 예상일: 2026-12-26 전후
 - 패턴 1: AI 봇 (oai-searchbot, claudebot) → 현재 Block AI crawlers로 커버
-- 패턴 2: 중국 AS → 현재 Challenge China ASN traffic으로 커버
+- 패턴 2: 중국 AS → 현재 Challenge abusive ASN traffic으로 커버
 - 패턴 3: 신규 UA/ASN → 현재 규칙으로 커버 안 됨, 발생 시 OPS-00N 신설
 
 ---

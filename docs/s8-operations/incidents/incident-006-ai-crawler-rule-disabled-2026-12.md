@@ -27,6 +27,14 @@ Vercel Firewall Rule `Block AI crawlers` 토글 OFF 상태 → oai-searchbot 6,7
 6. 복구 확인: Success Rate 95.1%, Rules 적중 정상
 
 ## 후속 작업
-- 2026-12-18 이후: 비활성 중국 AS 규칙 3개 삭제
+- ✅ 2026-12-18: 비활성 중국 AS 규칙 3개 삭제 완료
 - 신규 정책 문서: vercel-firewall-rules-policy.md, vercel-downgrade-policy.md
 - 다운그레이드 일정 재조정: **2027-01-19** (12-16 공격일 + 30일 + 평일 버퍼)
+
+## 종결 (2026-12-18)
+- 비활성 중국 AS 규칙 3개(UCLOUD HK, AS 4837, China Telecom) 삭제 + Publish 완료
+- 통합 규칙 이름 변경: `Challenge China ASN traffic` → `Challenge abusive ASN traffic`, AS402944(Andelis, 추정) 추가 (별건: 2026-12-18 Andelis IP 205.164.33.131 대량 요청)
+- 활성 Custom Rules 2개 유지: Challenge abusive ASN traffic, Block AI crawlers
+- 관찰 결과 (Supabase 최근 24h): Success Rate 99.2%, Postgres Errors 0, 상태 Healthy (CPU 5%, Disk 4%)
+- API Gateway Errors 1,346/175,053 (약 0.8%) — Andelis 봇 집중 시간대(09:00~13:30)와 일치, DB 영향 없음 (추정)
+- 상태: OPS-006 종결
