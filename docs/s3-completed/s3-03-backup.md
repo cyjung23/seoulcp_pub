@@ -1,16 +1,16 @@
 # S3-03: 백업 (BACKUP-001 ~ BACKUP-003)
 
-**최종 갱신:** 2026-07-04
+**최종 갱신:** 2026-12-18
 
 ## 저장소 구조 (2026-05 이후 이원화)
 
 | 저장소 | 공개 여부 | 저장 내용 |
 |--------|-----------|-----------|
-| `cyjung23/seoulcp` | Private | 실제 서비스 소스코드 (Next.js 앱) |
-| `cyjung23/seoulcp_pub` | Public | SCP 프로젝트 표준문서 저장소 (docs/ + db-backup/) |
+| `cyjung23/seoulcp` | Private | 실제 서비스 소스코드 (Next.js 앱) + DB 덤프(`db-backup/`) |
+| `cyjung23/seoulcp_pub` | Public | SCP 프로젝트 표준문서 저장소 (docs/) |
 
 - 표준문서(`docs/`)는 `seoulcp_pub`에만 존재하며 `seoulcp`에는 저장하지 않는다.
-- Supabase DB 덤프(`db-backup/`)도 `seoulcp_pub`에만 커밋된다. `seoulcp`에는 별도 백업을 두지 않는다.
+- Supabase DB 덤프(`db-backup/`)는 `seoulcp`(Private)에만 커밋된다. `seoulcp_pub`에는 두지 않는다 (DEC-059, 2026-12-18 정정).
 - 소스코드 자체의 백업은 Git 히스토리(`seoulcp` 저장소)가 그 역할을 겸한다.
 
 ## BACKUP-001 — 프로젝트 데이터 파일 GitHub 백업
@@ -27,11 +27,12 @@
 
 ## BACKUP-003 — `db-backup/` 직접 커밋 방식 (현재 운영 방식)
 - 전환일: 2026-06. 상태: 운영 중.
-- 방식: 워크플로가 `pg_dump` 결과를 `seoulcp_pub/db-backup/` 디렉토리에 직접 커밋/푸시.
+- 방식: 워크플로(`seoulcp/.github/workflows/backup.yml`)가 `supabase db dump` 결과를 `seoulcp/db-backup/`(Private)에 직접 커밋/푸시. (2026-12-18 정정: 기존 기술 `seoulcp_pub/db-backup/`은 오기, DEC-059)
 - 산출물:
   - `db-backup/data.sql` — 테이블 데이터
   - `db-backup/schema.sql` — 스키마
-- 장점: Git 히스토리로 변경 추적, raw URL로 즉시 접근, 영구 보존.
+  - `db-backup/roles.sql` — 역할(role) 정의
+- 장점: Git 히스토리로 변경 추적, 영구 보존. (Private 저장소라 raw URL은 로그인 필요)
 - 최근 이슈 및 조치:
   - 워크플로 #84 race condition 발생 → 재실행으로 해결.
   - 임시 테이블 `_backup_data002_descriptions` 제거 → 백업에서 총 48줄 감소.
@@ -41,7 +42,7 @@
 ## 백업 검증 방법
 
 최신 백업 pull:
-`cd /workspaces/seoulcp_pub && git pull origin main`
+`cd /workspaces/seoulcp && git pull origin main` (seoulcp Codespace에서)
 
 특정 테이블 존재 여부 확인:
 `grep "테이블명" db-backup/data.sql`
