@@ -7,6 +7,25 @@
 
 ---
 
+## v2.42 (2026-12-18) — OPS-006 종결 + DEC-059 백업 위치 정정 + SEO-005 ID 중복 정리
+
+### OPS-006 종결 + Firewall 규칙 정비 ✅
+- 구 중국 AS 규칙 3개 삭제. 통합 규칙명 `Challenge China ASN traffic` → `Challenge abusive ASN traffic`
+- AS402944(Andelis, 추정) 추가: IP 205.164.33.131이 Allowed 20.4k 중 15.1k (Chrome 위장 UA, 09:00~13:30)
+- Supabase 최근 24h: Success Rate 99.2%, Postgres Errors 0, Healthy
+- 상세: [incident-006](../s8-operations/incidents/incident-006-ai-crawler-rule-disabled-2026-12.md), [vercel-firewall-rules-policy.md](../s8-operations/vercel-firewall-rules-policy.md)
+
+### DEC-059: DB 백업 위치 seoulcp(Private) 확정 ✅
+- 실제 백업은 2026-04-07부터 `seoulcp/db-backup/`에 커밋 (246건). seoulcp_pub 노출 이력 없음
+- README·s3-03·s1-03·s7-03·ai-onboarding·s5-06의 seoulcp_pub 기술 정정. 과거 changelog 기록은 당시 기록으로 보존
+- 상세: ../s5-decisions/s5-07-dec055-064.md (DEC-059)
+
+### SEO-005 ID 중복 정리 ✅
+- Naver Analytics 설치(2026-04-01) → SEO-014 (s3-01·s3-09). SEO-005는 301 리다이렉트만 가리킴
+
+### 재발 방지
+- ai-pitfalls 실수 9에 사례 추가 (grep에 `-`로 시작하는 문구 전달 → invalid option)
+
 ## v2.41 (2026-12-18) — DATA-016 에스비피부과의원 홈페이지·영문명 정정
 
 ### DATA-016 (clinic 389 에스비피부과의원) ✅
