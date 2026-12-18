@@ -1,11 +1,20 @@
 # S2-06: 버전별 변경 사항 (활성)
 
-**최종 갱신:** 2026-12-17
+**최종 갱신:** 2026-12-18
 **범위:** v2.18 (2026-04-19) ~ 현재
 **아카이브:** [v2.0 ~ v2.17 보기](./s2-06-changelog-archive-v2.0-v2.17.md)
 **전체 인덱스:** [버전 인덱스 보기](./s2-06-changelog-index.md)
 
 ---
+
+## v2.41 (2026-12-18) — DATA-016 에스비피부과의원 홈페이지·영문명 정정
+
+### DATA-016 (clinic 389 에스비피부과의원) ✅
+- 요청: 병원 홈페이지 관리업체(헤리티지디엑스) 이메일 요청. 구 홈페이지 링크 정정
+- clinics.website: http://www.ijinmi.co.kr/index.asp → https://www.sbskin.kr/ (신규 사이트의 병원명·전화·주소가 DB와 일치함을 확인)
+- clinics.name_en: "에스비 Dermatology Clinic" → "SB Dermatology Clinic" (원장 승인, DATA-005 방향 C)
+- 단일 컬럼이라 4언어 화면에 공통 반영 (ISR 최대 1시간)
+- 상세: [clinic-389-sb-skin.md](../s8-operations/clinics/clinic-389-sb-skin.md)
 
 ## v2.40 (2026-12-17) — 문서 정합성 정리 (기획팀5.5 인수 첫 작업)
 

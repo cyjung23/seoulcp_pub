@@ -1,8 +1,9 @@
 # 작업 현황 요약 (Summary Table)
-> 최종 업데이트: 2026-12-17
+> 최종 업데이트: 2026-12-18
 
 | ID | 작업명 | 상태 | 비고 |
 |----|--------|------|------|
+| DATA-016 | 에스비피부과의원(clinic 389) 홈페이지·영문명 정정 | ✅ 완료 | v2.41. 관리업체 요청. website → sbskin.kr, name_en → SB Dermatology Clinic. 상세: docs/s8-operations/clinics/clinic-389-sb-skin.md |
 | DATA-015 | 참의원(clinic 6) 바이오본드주사 신규 시술 등록 (DATA-006 이후 2번째 독점 시술) | ✅ 완료 | v2.38. 병원 홈페이지(cclinic.kr) 업데이트 반영. 과증식 섬유화 조직 분해 비수술·비스테로이드 주사. standard_treatments 신규 uuid 4dae0c2d (부작용·교정, sort 12), treatments 894, clinic_treatment 39196, concerns 신규 4건(197~200 지방흡입후/얼굴라인/이마/눈꺼풀 섬유화), clinic_concerns 신규 4건(기존 3건 177·152·28 재활용), treatment_concerns 7건, encyclopedia 167 (slug bio-bond-injection, 4언어 전체 작성), encyclopedia_treatment_map 등록. 다국어 ja/zh 1차 번역 포함(zh 원장 확인 필요). 결절제거주사(DATA-006)와 적응증 구분: 결절·흉살 vs 과증식 섬유화. 상세: docs/s8-operations/clinics/clinic-6-cham.md |
 | OPS-006 | Vercel Firewall "Block AI crawlers" 비활성화 → oai-searchbot 재공격 (2026-12-16~17) | ✅ 완료 | v2.39. Block AI crawlers 토글 OFF 상태에서 oai-searchbot 6.7K/24h 통과 → Supabase Success Rate 100%→85.1%, Postgres Errors 182건, API Gateway Errors 4,245건, DB Backup 실패(fa3ed8c). 근본 원인(가설): 2026-12-11 Hobby 다운그레이드 시 Custom Rules 3개 한도 초과분 자동 비활성화. 조치: 토글 ON 복구, Firewall Rules 통합(중국 AS 3개→1개 `Challenge China ASN traffic`), 활성 Rules 4→2개, Supabase Restart, 백업 재실행 성공, 복구 Success Rate 95.1%. 다운그레이드 일정 재조정: 2027-01-19. 상세: docs/s8-operations/incidents/incident-006-ai-crawler-rule-disabled-2026-12.md |
 | OPS-003 | Vercel Hobby Fluid Memory 한도 초과 → Pro 전환 + Spend Management 안전장치 (2026-11-13) | ✅ 완료 | v2.37. OPS-002 봇 공격 후폭풍으로 Hobby Fluid Memory 월 한도 초과, Deployments Paused. Vercel Pro 업그레이드($20/월) 즉시 복구. Spend Management Budget $20 + Pause On + Alert 50%/75%/100% 설정으로 과금 100% 차단. 다운그레이드 재조정: 2027-01-19 (OPS-006 rolling window 기준, 상세는 vercel-downgrade-policy.md). 상세: docs/s8-operations/incidents/incident-003-vercel-hobby-limit-2026-11.md |
