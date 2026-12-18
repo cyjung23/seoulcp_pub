@@ -1,6 +1,7 @@
 # Vercel Firewall Rules 운영 정책
 
 **작성일**: 2026-12-17 (OPS-006 교훈 반영)
+**최종 갱신**: 2026-12-18 (규칙명 변경·AS402944 추가, OPS-006 구 규칙 3개 삭제 완료)
 **적용 범위**: seoulcp 프로젝트 Vercel Firewall
 
 ## 플랜별 Custom Rules 한도 (Vercel 공식)
@@ -15,10 +16,10 @@
 
 ## 현재 활성 규칙 (2개)
 
-1. **Challenge China ASN traffic** (Challenge)
-   - Condition: `AS Number Is any of 135377, 4837, 4134`
-   - 대상: UCLOUD HK, China Unicom, China Telecom
-   - 배경: OPS-002 (2026-11-10~12 중국 AS 봇 재공격)
+1. **Challenge abusive ASN traffic** (Challenge) — 2026-12-18 이름 변경 (구 Challenge China ASN traffic)
+   - Condition: `AS Number Is any of 135377, 4837, 4134, 402944`
+   - 대상: UCLOUD HK, China Unicom, China Telecom, Andelis (AS402944, 2026-12-18 추가)
+   - 배경: OPS-002 (2026-11-10~12 중국 AS 봇 재공격). 2026-12-18 Andelis IP 205.164.33.131이 Allowed 20.4k 중 15.1k (Chrome 위장 UA) → AS 추가. ASN은 요청 수 일치 기반 추정
 
 2. **Block AI crawlers** (Deny)
    - Condition: `User Agent Contains OAI-SearchBot OR ChatGPT-User OR GPTBot OR ClaudeBot OR anthropic-ai OR PerplexityBot OR Meta-ExternalAgent`
