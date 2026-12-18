@@ -21,7 +21,7 @@
 ## 상세 자료 (필요 시)
 
 - 장애 사건: [../s8-operations/incidents/](../s8-operations/incidents/)
-- DB 백업 (매일 KST 09:00 자동): [../../db-backup/](../../db-backup/)
+- DB 백업 (매일 KST 09:00 자동): `seoulcp`(Private) 저장소 `db-backup/` — 공개 링크 없음, seoulcp Codespace에서 확인 (DEC-059)
 - 전체 변경 이력: [../s2-data/s2-06-changelog.md](../s2-data/s2-06-changelog.md)
 
 ## 신규 AI 팀 체크리스트

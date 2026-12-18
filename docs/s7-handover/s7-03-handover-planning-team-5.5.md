@@ -130,7 +130,7 @@
 - **프로젝트 ref**: `ixesqbkptwsqwlkxqlju` (프로젝트명: seoulcp)
 - **주의**: Reports "Last 7 days"는 Pro 필요 → Free는 "Last 24h"까지만. Logs Explorer도 1시간 제한
 - **edge_logs**: SQL Editor로 조회 불가 → Logs 탭의 Logs Explorer 사용 (BigQuery SQL)
-- **백업**: 매일 KST 09:00 GitHub Actions가 `pg_dump` → `seoulcp_pub/db-backup/`에 직접 commit. 백업 실패 시 https://github.com/cyjung23/seoulcp/actions 에서 Re-run
+- **백업**: 매일 KST 09:00 GitHub Actions(`seoulcp/.github/workflows/backup.yml`)가 `supabase db dump` → `seoulcp/db-backup/`(Private)에 직접 commit (DEC-059). 백업 실패 시 https://github.com/cyjung23/seoulcp/actions 에서 Re-run
 
 ### 기타
 - **도메인 관리**: 가비아 (gabia.com), DNS도 가비아 네임서버
@@ -512,7 +512,7 @@
 ### 저장소·문서 구조
 
 - **DEC-048**: 저장소 이원화 (seoulcp 코드 / seoulcp_pub 문서+백업)
-- **DEC-055**: 백업 아키텍처 — GitHub Actions 매일 KST 09:00 pg_dump → seoulcp_pub/db-backup/ 직접 commit
+- **DEC-055**: 백업 아키텍처 — GitHub Actions 매일 KST 09:00 DB dump → 저장소 직접 commit (저장 위치는 DEC-059로 정정)
 - **DEC-057**: 결번 (본문 기록 없음, 2026-12-17 확인. 과거 기재 "문서 구조 개편 후속 결정, 보류"는 근거 미확인)
 
 ### 도메인·SEO
@@ -520,6 +520,7 @@
 - **DEC-056** (2026-10-14, 번복됨): seoulclinicpick.com 메인 전환 계획 (브랜치 분리, Phase 1~4)
 - **DEC-058** (2026-12-17): seoulcp.com 메인 유지, DEC-056 번복. 이유: 도메인 전환의 SEO 개선 효과가 크지 않다고 판단
   - 결과: SEO-012 취소. seoulclinicpick.com → seoulcp.com 301 리디렉션(SEO-005) 유지
+- **DEC-059** (2026-12-18): DB 백업 위치 `seoulcp/db-backup/`(Private) 확정. 기존 문서의 seoulcp_pub 기술은 오기였으며 공개 저장소 노출 이력 없음
 
 ### DB·콘텐츠
 

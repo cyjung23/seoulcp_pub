@@ -21,7 +21,7 @@ Codespaces Secrets: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUP
 
 ## DB 백업
 
-GitHub Actions (.github/workflows/db-backup.yml): 매일 UTC 00:00 (KST 09:00) pg_dump, GitHub Artifacts 90일 보존, Transaction pooler(6543).
+GitHub Actions (`seoulcp/.github/workflows/backup.yml`): 매일 UTC 00:00 (KST 09:00) `supabase db dump` → `seoulcp/db-backup/`(Private)에 roles·schema·data.sql 직접 커밋. 접속 URL은 secrets.SUPABASE_DB_URL. (DEC-055, DEC-059. 초기 Artifact 방식은 2026-07 종료)
 
 ## JSON-LD 스키마 적용 현황
 
